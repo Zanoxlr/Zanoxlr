@@ -58,10 +58,10 @@ platform, so the comparison stays correct when operators change their price list
 Live: [mobi-tel.si](https://www.mobi-tel.si)
 
 ### Logistics CRM
-Mobile app and backend for a haulage company: fleet management, driver tracking, job dispatch. Database
-through REST API through to the app.
+Mobile app, front end and back end for a haulage company: fleet management, driver tracking, job dispatch.
+Database through REST API through to the interface.
 
-React Native.
+Angular.
 
 ### Telegram to MT5 signal bridge
 Reads trading signals out of a Telegram channel and turns them into structured orders on MetaTrader 5.
@@ -80,70 +80,11 @@ Python, MetaTrader5 API, Telegram API.
 
 ---
 
-## Smaller pieces, still real
-
-**SMS gateway integration.** A Dinstar GSM gateway needed HTTP digest auth. The device quotes the value in
-`algorithm="MD5"`, which .NET's handler and curl both reject as malformed, so neither would authenticate
-against it. Python's request layer accepts it. I hand-rolled the digest flow rather than swapping the
-hardware. The gateway also sat on its own subnet, invisible to a normal LAN scan, which is why it took a
-while to find at all.
-
-**Gated PR merger.** A skill that merges pull requests only when the PR is still open, GitHub says it's
-mergeable, and a fresh test-merge onto the base branch builds green. It can be scheduled for off-hours,
-and it reports the outcome on Telegram either way. Written because a green deploy badge doesn't mean the
-merge is safe.
-
-**Address geocoding against Slovenian registries.** Coverage lookups resolved against AKOS and the GURS
-address register. The interesting constraint: GURS full-text search returns nothing if you include the
-city or postcode in the query, and caps results alphabetically, so the city has to be a client-side filter
-applied before the row cut rather than part of the search.
-
-**Session replay.** rrweb-based recording and playback of user sessions, record-to-replay verified.
-
-**Cold email infrastructure.** An eight-inbox send rotation for my own SaaS, with deliverability
-monitoring, warmup-pool noise filtering and reply-triggered auto-halt. Plus first-party analytics behind
-Cloudflare with real-IP resolution and bot filtering, because the off-the-shelf numbers were counting
-crawlers.
-
-**Speech services.** Realtime browser speech-to-text via Speechmatics, and a text-to-speech server that
-auto-detects English or Slovenian. Both run as always-on services.
-
-**Corpus mining at scale.** 5,772 scenarios extracted from a large transcript archive. The useful finding
-was operational rather than technical: batching 20 units per model call instead of spawning one agent per
-unit came out roughly 9x cheaper for the same output.
-
----
-
-## Things I measured, then killed
-
-Worth as much as the shipped list, and rarer.
-
-**A cross-border price arbitrage idea.** The premise was buying in one EU market and selling in another.
-I measured it instead of building it: EU spread came in at 7.6%, Serbian median at +20%, against a
-break-even of roughly 35-40%. Two separate hypotheses disproved. I also found that name-based product
-matching ran about 43% false positives, so any version of this needs EAN matching to even be measurable.
-Dead, and I stopped.
-
-**A reported bug that didn't exist.** Users said leads were "appearing all at once" in a calendar view. I
-instrumented the poll before touching the code: median interval was 89 seconds, and every apparent gap
-lined up with the machine being asleep. There was nothing to fix. The fix would have been the bug.
-
-**A backtest I wanted to be true.** My own eval harness killed it three rebuilds running because it kept
-surfacing a look-ahead bug. "The model said it worked" is not a defence.
-
----
-
 ## How I work
 
 I run Claude Code as a production tool, not as an autocomplete. Scheduled jobs shell into `claude -p`, and
-an agent runs as a systemd service on my own box. I write my own skills rather than collecting prompts:
-one of them only merges a pull request if a fresh test-merge builds green, and it tells me on Telegram
-either way.
-
-About 15 always-on services run on that server: messaging APIs, transcription, text-to-speech, scheduled
-agent jobs.
-
-Five years of production code underneath is why this works. I know when the agent is wrong.
+an agent runs as a systemd service on my own box. Five years of production code underneath is why this
+works. I know when the agent is wrong.
 
 The thing I'm proudest of isn't a feature. My own eval harness killed a backtest result I badly wanted to
 be true, three rebuilds in a row, because it kept finding a look-ahead bug. "The model said it worked" is
@@ -158,8 +99,8 @@ C# / .NET (ASP.NET Core, Blazor, EF Core, WPF, WinForms, Avalonia) · MySQL, SQL
 design, migrations, query tuning · full-stack ownership from data model to UI, solo
 
 **Shipped real things with it**
-TypeScript / JavaScript · React, React Native · Python · Node.js · FastAPI · Tailwind · Linux, systemd,
-nginx, Docker · GitHub Actions · PostgreSQL
+TypeScript / JavaScript · Angular · React · Python · Node.js · FastAPI · Tailwind · Linux, systemd, nginx,
+Docker · GitHub Actions · PostgreSQL
 
 **Would need ramp-up, and I'd rather say so**
 Next.js · AWS beyond the basics
