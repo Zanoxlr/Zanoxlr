@@ -112,7 +112,7 @@ Next.js · AWS beyond the basics
 
 ## Also
 
-Between Datastat and going full time on my own, I sold for nine months. Websites at Positive from
+Between Datastat and going full time on my own, I sold for nine months. Websites at Positiva from
 November 2024, then telecom for Telemach through to July 2025.
 
 That's the part almost no engineer has, and it's why I build product instead of tickets. I sat with the
