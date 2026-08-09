@@ -3,7 +3,8 @@
 Full-stack engineer in Ljubljana. C#/.NET underneath, agents on top.
 
 I started writing production code at 15, while still in secondary school, and stayed almost five years at
-Datastat before going out on my own in March 2025. I'm 22.
+Datastat. Then I spent nine months selling: first websites, then telecom. Since August 2025 I've been
+building full time under my own s.p. I'm 22.
 
 Most of what I've built is private: client code, or my own product. So this page is the index. What I
 built, what it actually did, and where you can watch it running.
@@ -111,8 +112,12 @@ Next.js · AWS beyond the basics
 
 ## Also
 
-Sold telecom door to door on the same floor my software runs on. That's the part almost no engineer has,
-and it's why I build product instead of tickets.
+Between Datastat and going full time on my own, I sold for nine months. Websites at Positive from
+November 2024, then telecom for Telemach through to July 2025.
+
+That's the part almost no engineer has, and it's why I build product instead of tickets. I sat with the
+customers, wrote the quotes by hand, and felt exactly where the process broke. Then I built the thing
+that fixed it and sold that too.
 
 ---
 
