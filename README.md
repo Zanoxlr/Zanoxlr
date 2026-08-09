@@ -113,11 +113,11 @@ Next.js · AWS beyond the basics
 ## Also
 
 Between Datastat and going full time on my own, I sold for nine months. Websites at Positiva from
-November 2024, then telecom for Telemach through to July 2025.
+November 2024, then telecom in the Telemach call centre with LBS TIM through to July 2025.
 
-That's the part almost no engineer has, and it's why I build product instead of tickets. I sat with the
-customers, wrote the quotes by hand, and felt exactly where the process broke. Then I built the thing
-that fixed it and sold that too.
+That's the part almost no engineer has, and it's why I build product instead of tickets. I worked the
+same kind of floor my software now runs on: customer on the line, quote built by hand, and you feel every
+second it takes. Then I built the thing that cut it to 22 seconds, and sold that too.
 
 ---
 
